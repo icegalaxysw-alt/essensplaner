@@ -1,5 +1,5 @@
 // Datenhaltung: lokal (localStorage) + optional Supabase-Synchronisation
-import { CONFIG } from './config.js?v=3';
+import { CONFIG } from './config.js?v=4';
 
 const LS_STATE = 'essensplaner-state-v1';
 const LS_PENDING = 'essensplaner-pending-v1';

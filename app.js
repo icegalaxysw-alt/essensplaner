@@ -1,8 +1,9 @@
-import { RECIPES, CATS } from './recipes.js?v=3';
+import { RECIPES, CATS } from './recipes.js?v=4';
+const CIC = { gefluegel: '🍗', rind: '🥩', schwein: '🍖', wild: '🦌', suppe: '🍲', auflauf: '🥘', veg: '🥕' };
 import {
   generateWeek, rerollDay, mondayOf, addDays, fromKey, weekNutrition, shoppingList, formatQty, KCAL_TARGET, KCAL_MAX,
-} from './planner.js?v=3';
-import { store, initStore, commit, login, logout, pull } from './store.js?v=3';
+} from './planner.js?v=4';
+import { store, initStore, commit, login, logout, pull } from './store.js?v=4';
 
 const byId = Object.fromEntries(RECIPES.map(r => [r.id, r]));
 const $app = document.getElementById('app');
@@ -128,8 +129,8 @@ function viewWeek() {
     const r = byId[d.id]; const date = addDays(ui.week, i);
     if (!r) return '';
     return `<article class="day ${date === todayKey ? 'today' : ''}">
-      <div class="dhead"><b>${WD[i]}</b> ${fmtDate(date)}</div>
-      <button class="dname" data-act="open" data-id="${r.id}" data-part="${d.part}">${esc(r.name)}</button>
+      <div class="dtop"><span class="cic c-${r.cat}">${CIC[r.cat]}</span><div class="dmain"><div class="dhead"><b>${WD[i]}</b> ${fmtDate(date)}</div>
+      <button class="dname" data-act="open" data-id="${r.id}" data-part="${d.part}">${esc(r.name)}</button></div></div>
       <div class="tags">${tags(r, d)}</div>
       <div class="drow">${nutri(r)}
         <span class="acts">
@@ -177,7 +178,7 @@ function viewRecipes() {
     <div class="chips"><button class="chip ${!ui.cat ? 'on' : ''}" data-act="cat" data-cat="">Alle</button>${Object.entries(CATS).map(([k, v]) =>
       `<button class="chip ${ui.cat === k ? 'on' : ''}" data-act="cat" data-cat="${k}">${v}</button>`).join('')}</div>
     <ul class="rlist">${list.map(r => `<li class="${isNo(r.id) ? 'blocked' : ''}">
-      <button class="rname" data-act="open" data-id="${r.id}">${esc(r.name)}<small>${CATS[r.cat]} · ${r.kcal} kcal · ${r.fat} g Fett${isNo(r.id) ? ' · gesperrt' : ''}</small></button>
+      <span class="cic sm c-${r.cat}">${CIC[r.cat]}</span><button class="rname" data-act="open" data-id="${r.id}">${esc(r.name)}<small>${CATS[r.cat]} · ${r.kcal} kcal · ${r.fat} g Fett${isNo(r.id) ? ' · gesperrt' : ''}</small></button>
       <button class="icon sm ${isFav(r.id) ? 'on' : ''}" data-act="fav" data-id="${r.id}" aria-label="Favorit">★</button>
       <button class="icon sm ${isNo(r.id) ? 'on' : ''}" data-act="no" data-id="${r.id}" aria-label="Sperren">👎</button></li>`).join('')}</ul>`;
 }
@@ -293,7 +294,7 @@ document.addEventListener('submit', async e => {
 
 // ───────── Update-Prüfung ─────────
 // Ist online eine neuere Version, wird die Seite mit neuer Adresse geladen (umgeht den Zwischenspeicher).
-const APP_VERSION = 3;
+const APP_VERSION = 4;
 async function checkUpdate() {
   try {
     const { v } = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());
