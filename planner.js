@@ -1,5 +1,5 @@
 // Planer-Logik (ohne Oberfläche, auch im Test nutzbar)
-import { SECTIONS } from './recipes.js?v=2';
+import { SECTIONS } from './recipes.js?v=3';
 
 export const MIN_GAP = 14;          // Tage, in denen sich kein Gericht wiederholen darf
 export const KCAL_TARGET = 700;

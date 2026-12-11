@@ -1,8 +1,8 @@
-import { RECIPES, CATS } from './recipes.js?v=2';
+import { RECIPES, CATS } from './recipes.js?v=3';
 import {
   generateWeek, rerollDay, mondayOf, addDays, fromKey, weekNutrition, shoppingList, formatQty, KCAL_TARGET, KCAL_MAX,
-} from './planner.js?v=2';
-import { store, initStore, commit, login, logout, pull } from './store.js?v=2';
+} from './planner.js?v=3';
+import { store, initStore, commit, login, logout, pull } from './store.js?v=3';
 
 const byId = Object.fromEntries(RECIPES.map(r => [r.id, r]));
 const $app = document.getElementById('app');
@@ -293,7 +293,7 @@ document.addEventListener('submit', async e => {
 
 // ───────── Update-Prüfung ─────────
 // Ist online eine neuere Version, wird die Seite mit neuer Adresse geladen (umgeht den Zwischenspeicher).
-const APP_VERSION = 2;
+const APP_VERSION = 3;
 async function checkUpdate() {
   try {
     const { v } = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());

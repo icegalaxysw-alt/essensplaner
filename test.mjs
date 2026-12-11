@@ -7,16 +7,18 @@ const fail = m => errors.push(m);
 const byId = Object.fromEntries(RECIPES.map(r => [r.id, r]));
 
 // 1) Rezepte
-if (RECIPES.length !== 60) fail(`Anzahl Rezepte ${RECIPES.length} statt 60`);
+if (RECIPES.length !== 85) fail(`Anzahl Rezepte ${RECIPES.length} statt 85`);
 if (new Set(RECIPES.map(r => r.id)).size !== RECIPES.length) fail('Doppelte IDs');
 if (new Set(RECIPES.map(r => r.name)).size !== RECIPES.length) fail('Doppelte Namen');
-const BANNED = /fisch|lachs|thunfisch|forelle|hering|garnele|sardell|anchovi|worcester|paprika|aubergine|kürbis|kuerbis|chili|gyrosgewürz|currypulver|ajvar/i;
+const BANNED = /fisch|lachs|thunfisch|forelle|hering|garnele|sardell|anchovi|worcester|paprika|aubergine|kürbis|kuerbis|chili|gyrosgewürz|currypulver|ajvar|champignon|pilz|pfifferling|steinpilz/i;
+const NO_STEPS = /champignon|pilz/i;
 for (const r of RECIPES) {
   if (r.kcal > KCAL_MAX) fail(`${r.name}: ${r.kcal} kcal > ${KCAL_MAX}`);
   if (r.kcal < KCAL_MIN) fail(`${r.name}: ${r.kcal} kcal < ${KCAL_MIN}`);
   if (r.fat > FAT_MAX) fail(`${r.name}: ${r.fat} g Fett > ${FAT_MAX}`);
   if (BANNED.test(r.name)) fail(`${r.name}: verbotenes Wort im Namen`);
   for (const [n] of r.ing) if (BANNED.test(n)) fail(`${r.name}: verbotene Zutat ${n}`);
+  if (NO_STEPS.test(r.steps)) fail(`${r.name}: Pilze in der Zubereitung erwähnt`);
   if (!CATS[r.cat]) fail(`${r.name}: unbekannte Kategorie`);
 }
 const count = {}; RECIPES.forEach(r => count[r.cat] = (count[r.cat] || 0) + 1);
