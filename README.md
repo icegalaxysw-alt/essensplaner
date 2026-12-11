@@ -6,7 +6,7 @@ Wochenplan fürs Mittagessen (Mo–So) für 2 Personen, mit Einkaufsliste und Sy
 - Kein Gericht wiederholt sich innerhalb von 14 Tagen.
 - Höchstens 1× vegetarisch pro Woche.
 - Suppen gibt es an 2 Tagen hintereinander.
-- Ziel 700 kcal pro Person, Obergrenze 770 kcal, höchstens 20 g Fett.
+- Ziel ca. 700 kcal pro Person (Gerichte zwischen 650 und 800 kcal), höchstens 20 g Fett.
 - Kein Fisch, keine Paprika, keine Aubergine, kein Kürbis.
 
 ## Dateien

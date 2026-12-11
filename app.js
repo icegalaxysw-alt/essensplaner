@@ -107,7 +107,7 @@ function tags(r, d) {
   if (isFav(r.id)) t.push('<span class="tag fav">★ Favorit</span>');
   return t.join('');
 }
-const nutri = r => `<span class="nutri ${r.kcal > KCAL_TARGET ? 'warn' : ''}">${r.kcal} kcal · ${r.fat} g Fett</span>`;
+const nutri = r => `<span class="nutri ${r.kcal > KCAL_MAX ? 'warn' : ''}">${r.kcal} kcal · ${r.fat} g Fett</span>`;
 
 function weekHeader() {
   const cur = mondayOf();

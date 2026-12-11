@@ -3,7 +3,8 @@ import { SECTIONS } from './recipes.js';
 
 export const MIN_GAP = 14;          // Tage, in denen sich kein Gericht wiederholen darf
 export const KCAL_TARGET = 700;
-export const KCAL_MAX = 770;        // 10 % Spielraum
+export const KCAL_MAX = 800;
+export const KCAL_MIN = 650;
 export const FAT_MAX = 20;
 
 const DAY = 86400000;

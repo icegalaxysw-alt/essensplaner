@@ -1,6 +1,6 @@
 // Regel-Prüfung: node test.mjs
 import { RECIPES, CATS } from './recipes.js';
-import { generateWeek, rerollDay, addDays, diffDays, KCAL_MAX, FAT_MAX, shoppingList } from './planner.js';
+import { generateWeek, rerollDay, addDays, diffDays, KCAL_MAX, KCAL_MIN, FAT_MAX, shoppingList } from './planner.js';
 
 const errors = [];
 const fail = m => errors.push(m);
@@ -13,6 +13,7 @@ if (new Set(RECIPES.map(r => r.name)).size !== RECIPES.length) fail('Doppelte Na
 const BANNED = /fisch|lachs|thunfisch|forelle|hering|garnele|sardell|anchovi|worcester|paprika|aubergine|kürbis|kuerbis|chili|gyrosgewürz|currypulver|ajvar/i;
 for (const r of RECIPES) {
   if (r.kcal > KCAL_MAX) fail(`${r.name}: ${r.kcal} kcal > ${KCAL_MAX}`);
+  if (r.kcal < KCAL_MIN) fail(`${r.name}: ${r.kcal} kcal < ${KCAL_MIN}`);
   if (r.fat > FAT_MAX) fail(`${r.name}: ${r.fat} g Fett > ${FAT_MAX}`);
   if (BANNED.test(r.name)) fail(`${r.name}: verbotenes Wort im Namen`);
   for (const [n] of r.ing) if (BANNED.test(n)) fail(`${r.name}: verbotene Zutat ${n}`);
