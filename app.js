@@ -1,8 +1,8 @@
-import { RECIPES, CATS } from './recipes.js';
+import { RECIPES, CATS } from './recipes.js?v=2';
 import {
   generateWeek, rerollDay, mondayOf, addDays, fromKey, weekNutrition, shoppingList, formatQty, KCAL_TARGET, KCAL_MAX,
-} from './planner.js';
-import { store, initStore, commit, login, logout, pull } from './store.js';
+} from './planner.js?v=2';
+import { store, initStore, commit, login, logout, pull } from './store.js?v=2';
 
 const byId = Object.fromEntries(RECIPES.map(r => [r.id, r]));
 const $app = document.getElementById('app');
@@ -291,6 +291,19 @@ document.addEventListener('submit', async e => {
   }
 });
 
+// ───────── Update-Prüfung ─────────
+// Ist online eine neuere Version, wird die Seite mit neuer Adresse geladen (umgeht den Zwischenspeicher).
+const APP_VERSION = 2;
+async function checkUpdate() {
+  try {
+    const { v } = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json());
+    const urlV = new URLSearchParams(location.search).get('v');
+    if (v !== APP_VERSION && String(v) !== urlV) location.replace(location.pathname + '?v=' + v);
+  } catch { /* offline: nichts tun */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+
 store.onChange = render;
 render();
 initStore().then(render);
+checkUpdate();
